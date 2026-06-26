@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReplayHub</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">ReplayHub</a>
+        <nav class="nav">
+          <a href="/catalog">Catalog Replay</a>
+          <a href="/admin">Admin Panel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-card hero-copy">
+          <div class="eyebrow">Replay Web</div>
+          <h1>Replay premium dengan token, membership 30 hari, dan player bersih.</h1>
+          <p>
+            Versi ini sudah disiapkan untuk deploy ke Vercel memakai static
+            frontend, API serverless, dan database Supabase supaya data replay
+            serta token tetap tersimpan.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="/catalog">Buka Catalog</a>
+            <a class="button" href="/admin">Masuk Admin</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Token</strong>
+              Akses replay per link atau membership.
+            </div>
+            <div class="stat">
+              <strong>30 Hari</strong>
+              Membership default siap dibuat dari admin.
+            </div>
+            <div class="stat">
+              <strong>Vercel Ready</strong>
+              Serverless API dan database persistent.
+            </div>
+          </div>
+        </div>
+        <div class="hero-card hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80"
+            alt="Dashboard replay"
+          />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="feature-grid">
+          <article class="card">
+            <small>Fitur 1</small>
+            <h3>Replay buka dengan token</h3>
+            <p>Setiap replay dicek lewat token khusus atau membership aktif sebelum player terbuka.</p>
+          </article>
+          <article class="card">
+            <small>Fitur 2</small>
+            <h3>Catalog replay</h3>
+            <p>Katalog publik menampilkan semua replay yang sudah dipublish dengan detail kategori dan durasi.</p>
+          </article>
+          <article class="card">
+            <small>Fitur 3</small>
+            <h3>Admin edit replay</h3>
+            <p>Admin bisa tambah, ubah, publish, dan hapus replay serta mengatur link video per resolusi.</p>
+          </article>
+          <article class="card">
+            <small>Fitur 4</small>
+            <h3>Membership 30d</h3>
+            <p>Admin dapat membuat token membership 30 hari yang membuka seluruh replay aktif.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

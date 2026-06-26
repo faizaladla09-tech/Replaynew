@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalog Replay</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="catalog">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">ReplayHub</a>
+        <nav class="nav">
+          <a href="/catalog">Catalog Replay</a>
+          <a href="/admin">Admin Panel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="card">
+        <div class="catalog-toolbar">
+          <div>
+            <div class="eyebrow">Catalog Replay</div>
+            <h2>Katalog replay premium</h2>
+            <p>Masukkan token untuk membuka replay. Token membership 30 hari akan membuka semua replay aktif.</p>
+          </div>
+          <input id="catalogToken" type="text" placeholder="Masukkan token akses" />
+          <button id="saveTokenButton" class="primary">Simpan Token</button>
+        </div>
+        <div id="catalogMessage" class="message">Belum ada token disimpan.</div>
+      </div>
+
+      <section class="section">
+        <div id="catalogList" class="catalog-grid"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

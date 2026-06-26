@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Replay</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="admin">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">ReplayHub</a>
+        <nav class="nav">
+          <a href="/catalog">Catalog Replay</a>
+          <a href="/admin">Admin Panel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="admin-grid">
+        <div class="panel sidebar-card">
+          <div class="eyebrow">Login Admin</div>
+          <h2>Kelola replay</h2>
+          <p>Gunakan admin panel ini untuk edit replay, membuat token replay, dan membuat membership 30 hari.</p>
+          <div class="list">
+            <input id="adminUsername" type="text" placeholder="Username admin" />
+            <input id="adminPassword" type="password" placeholder="Password admin" />
+            <button id="adminLoginButton" class="primary">Login Admin</button>
+            <div id="adminMessage" class="message">Silakan login untuk membuka dashboard admin.</div>
+          </div>
+          <p class="muted">Credential admin diatur lewat environment variable saat deploy ke Vercel.</p>
+        </div>
+
+        <div class="panel sidebar-card">
+          <div class="eyebrow">Dashboard</div>
+          <div class="admin-stats" id="adminStats">
+            <div class="stat"><strong>-</strong>Total replay</div>
+            <div class="stat"><strong>-</strong>Replay publish</div>
+            <div class="stat"><strong>-</strong>Token aktif</div>
+            <div class="stat"><strong>-</strong>Membership aktif</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="panel sidebar-card">
+          <div class="eyebrow">Replay Editor</div>
+          <h3>Tambah / edit replay</h3>
+          <div class="form-grid">
+            <input id="replayId" type="hidden" />
+            <div>
+              <label>Judul replay</label>
+              <input id="replayTitle" type="text" placeholder="Contoh: Replay Closing Class" />
+            </div>
+            <div>
+              <label>Slug</label>
+              <input id="replaySlug" type="text" placeholder="otomatis jika dikosongkan" />
+            </div>
+            <div>
+              <label>Kategori</label>
+              <input id="replayCategory" type="text" placeholder="Sales / Marketing / Growth" />
+            </div>
+            <div>
+              <label>Durasi</label>
+              <input id="replayDuration" type="text" placeholder="1 jam 20 menit" />
+            </div>
+            <div class="full">
+              <label>Poster URL</label>
+              <input id="replayPoster" type="text" placeholder="https://..." />
+            </div>
+            <div class="full">
+              <label>Deskripsi</label>
+              <textarea id="replayDescription" placeholder="Deskripsi replay"></textarea>
+            </div>
+            <div class="full">
+              <label>Sumber video per resolusi</label>
+              <textarea
+                id="replaySources"
+                placeholder="360p|https://video-360.mp4&#10;720p|https://video-720.mp4&#10;1080p|https://video-1080.mp4"
+              ></textarea>
+            </div>
+            <div>
+              <label>Featured</label>
+              <select id="replayFeatured">
+                <option value="false">Tidak</option>
+                <option value="true">Ya</option>
+              </select>
+            </div>
+            <div>
+              <label>Publish</label>
+              <select id="replayPublished">
+                <option value="true">Ya</option>
+                <option value="false">Tidak</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:16px;">
+            <button id="saveReplayButton" class="primary">Simpan Replay</button>
+            <button id="resetReplayButton">Reset Form</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="token-grid">
+          <div class="panel sidebar-card">
+            <div class="eyebrow">Membership 30 Hari</div>
+            <h3>Buat token membership</h3>
+            <div class="list">
+              <input id="memberIssuedTo" type="text" placeholder="Nama customer" />
+              <input id="memberCustomToken" type="text" placeholder="Token custom opsional" />
+              <button id="createMemberButton" class="primary">Buat Membership 30d</button>
+            </div>
+          </div>
+          <div class="panel sidebar-card">
+            <div class="eyebrow">Token Replay</div>
+            <h3>Buat token replay tunggal</h3>
+            <div class="list">
+              <select id="tokenReplayId"></select>
+              <input id="tokenIssuedTo" type="text" placeholder="Nama customer" />
+              <input id="tokenDaysValid" type="number" value="7" min="1" />
+              <button id="createReplayTokenButton" class="primary">Buat Token Replay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="token-grid">
+          <div class="panel sidebar-card">
+            <div class="eyebrow">Daftar Replay</div>
+            <div id="adminReplayList" class="list"></div>
+          </div>
+          <div class="panel sidebar-card">
+            <div class="eyebrow">Daftar Token</div>
+            <div id="adminTokenList" class="list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

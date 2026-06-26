@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tonton Replay</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="watch">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">ReplayHub</a>
+        <nav class="nav">
+          <a href="/catalog">Catalog Replay</a>
+          <a href="/admin">Admin Panel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="watch-layout">
+        <div class="panel player-shell">
+          <div class="eyebrow">Player Bersih</div>
+          <h2 id="watchTitle">Memuat replay...</h2>
+          <p id="watchDescription">Validasi token sedang diproses.</p>
+          <div class="clean-player">
+            <video
+              id="videoPlayer"
+              controls
+              playsinline
+              disablepictureinpicture
+              controlslist="nodownload noplaybackrate noremoteplayback"
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="resolution-bar">
+            <div class="chips" id="resolutionChips"></div>
+            <div class="pill" id="accessBadge">Akses: -</div>
+          </div>
+          <div id="watchMessage" class="message">Sedang memuat data replay.</div>
+        </div>
+
+        <aside class="panel sidebar-card">
+          <div class="eyebrow">Akses</div>
+          <h3>Token replay / membership</h3>
+          <p>Halaman ini hanya terbuka bila token valid. Jika token kosong, player tidak akan menampilkan video.</p>
+          <input id="watchTokenInput" type="text" placeholder="Masukkan token" />
+          <div class="actions">
+            <button id="reloadWatchButton" class="primary">Muat Ulang Replay</button>
+            <a class="button" href="/catalog">Kembali ke Catalog</a>
+          </div>
+          <p class="muted">Player menggunakan HTML5 video agar tampil bersih tanpa logo YouTube.</p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
